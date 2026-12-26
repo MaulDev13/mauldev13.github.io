@@ -10,13 +10,17 @@
 
     <meta name="api-base" content="https://simple-go-production.up.railway.app">
 
-    <!-- Apply saved theme before paint to avoid a flash of the wrong theme -->
+    <!-- Apply saved theme and palette before paint to avoid a flash of the wrong colors -->
     <script>
         (function () {
             try {
                 var t = localStorage.getItem("theme");
                 if (t === "dark" || t === "light") {
                     document.documentElement.setAttribute("data-theme", t);
+                }
+                var p = localStorage.getItem("palette");
+                if (p === "ocean" || p === "rose") {
+                    document.documentElement.setAttribute("data-palette", p);
                 }
             } catch (e) { /* ignore */ }
         })();
@@ -67,6 +71,7 @@
 
     <!-- SCRIPTS -->
     <script src="js/core/config.js"></script>
+    <script src="js/core/palette.js"></script>
     <script src="js/core/print.js"></script>
     <script src="js/core/router.js"></script>
     <script src="js/core/loading.js"></script>

@@ -1,14 +1,17 @@
 <div class="page-stack cv-content" data-cv-type="styled">
+
     <!-- INTRO -->
     <div class="card">
         <h1>Experience</h1>
         <p>
-            A look at the academic, professional, freelance, and independent work behind the
-            projects, across software engineering, education, and game development.
+            A combination of professional, academic, teaching, freelance, and
+            independent development experience across software engineering,
+            system development, education, and game development.
         </p>
         <p>
-            Browse backend development, system design, programming education, and data
-            processing work, done both solo and in teams.
+            My experience includes backend development, application and system
+            design, programming education, data processing, and independent
+            software projects developed both individually and collaboratively.
         </p>
     </div>
 
@@ -16,109 +19,100 @@
     <div class="card">
         <h1>Professional &amp; Development Experience</h1>
 
-        <div class="card-group">
+        <div class="accordion" data-accordion data-accordion-scroll>
 
             <!-- POS INDONESIA -->
-            <div class="project-item">
-                <button class="cv-toggle"
+            <div class="accordion__item card">
+                <button class="accordion__trigger" type="button"
+                    aria-expanded="false" aria-controls="posind-content" data-accordion-trigger
                     hx-get="/pages/contents/experiences/posind-content.html"
                     hx-target="#posind-content"
                     hx-trigger="click once"
-                    hx-swap="innerHTML"
-                    onclick="toggleProject(this, 'posind-content')">
-                    <span>Pos Indonesia</span>
-                    <span class="arrow">▼</span>
+                    hx-swap="innerHTML">
+                    Pos Indonesia <span class="accordion__icon" aria-hidden="true"></span>
                 </button>
-                <div id="posind-content" class="project-content hidden"></div>
+                <div id="posind-content" class="accordion__panel hidden"></div>
             </div>
 
             <!-- RUANGGURU -->
-            <div class="project-item">
-                <button class="cv-toggle"
+            <div class="accordion__item card">
+                <button class="accordion__trigger" type="button"
+                    aria-expanded="false" aria-controls="ruangguru-content" data-accordion-trigger
                     hx-get="/pages/contents/experiences/ruangguru-content.html"
                     hx-target="#ruangguru-content"
                     hx-trigger="click once"
-                    hx-swap="innerHTML"
-                    onclick="toggleProject(this, 'ruangguru-content')">
-                    <span>Ruangguru — Coding Teacher</span>
-                    <span class="arrow">▼</span>
+                    hx-swap="innerHTML">
+                    Ruangguru — Coding Teacher <span class="accordion__icon" aria-hidden="true"></span>
                 </button>
-                <div id="ruangguru-content" class="project-content hidden"></div>
+                <div id="ruangguru-content" class="accordion__panel hidden"></div>
             </div>
 
             <!-- UNUHA -->
-            <div class="project-item">
-                <button class="cv-toggle"
+            <div class="accordion__item card">
+                <button class="accordion__trigger" type="button"
+                    aria-expanded="false" aria-controls="unuha-content" data-accordion-trigger
                     hx-get="/pages/contents/experiences/unuha-content.html"
                     hx-target="#unuha-content"
                     hx-trigger="click once"
-                    hx-swap="innerHTML"
-                    onclick="toggleProject(this, 'unuha-content')">
-                    <span>Universitas Nurul Huda — Substitute Lecturer</span>
-                    <span class="arrow">▼</span>
+                    hx-swap="innerHTML">
+                    Universitas Nurul Huda — Substitute Lecturer <span class="accordion__icon" aria-hidden="true"></span>
                 </button>
-                <div id="unuha-content" class="project-content hidden"></div>
+                <div id="unuha-content" class="accordion__panel hidden"></div>
             </div>
 
             <!-- FREELANCE -->
-            <div class="project-item">
-                <button class="cv-toggle"
+            <div class="accordion__item card">
+                <button class="accordion__trigger" type="button"
+                    aria-expanded="false" aria-controls="freelance-content" data-accordion-trigger
                     hx-get="/pages/contents/experiences/freelance-content.html"
                     hx-target="#freelance-content"
                     hx-trigger="click once"
-                    hx-swap="innerHTML"
-                    onclick="toggleProject(this, 'freelance-content')">
-                    <span>Freelance IT Development</span>
-                    <span class="arrow">▼</span>
+                    hx-swap="innerHTML">
+                    Freelance IT Development <span class="accordion__icon" aria-hidden="true"></span>
                 </button>
-                <div id="freelance-content" class="project-content hidden"></div>
+                <div id="freelance-content" class="accordion__panel hidden"></div>
             </div>
 
             <!-- GAME DEVELOPMENT -->
-            <div class="project-item">
-                <button class="cv-toggle"
+            <div class="accordion__item card">
+                <button class="accordion__trigger" type="button"
+                    aria-expanded="false" aria-controls="gamedev-content" data-accordion-trigger
                     hx-get="/pages/contents/experiences/gamedev-content.html"
                     hx-target="#gamedev-content"
                     hx-trigger="click once"
-                    hx-swap="innerHTML"
-                    onclick="toggleProject(this, 'gamedev-content')">
-                    <span>Independent Game Development</span>
-                    <span class="arrow">▼</span>
+                    hx-swap="innerHTML">
+                    Independent Game Development <span class="accordion__icon" aria-hidden="true"></span>
                 </button>
-                <div id="gamedev-content" class="project-content hidden"></div>
+                <div id="gamedev-content" class="accordion__panel hidden"></div>
             </div>
 
             <!-- EKA DURA -->
-            <div class="project-item">
-                <button class="cv-toggle"
+            <div class="accordion__item card">
+                <button class="accordion__trigger" type="button"
+                    aria-expanded="false" aria-controls="eka-dura-content" data-accordion-trigger
                     hx-get="/pages/contents/experiences/eka-dura-content.html"
                     hx-target="#eka-dura-content"
                     hx-trigger="click once"
-                    hx-swap="innerHTML"
-                    onclick="toggleProject(this, 'eka-dura-content')">
-                    <span>Eka Dura Indonesia</span>
-                    <span class="arrow">▼</span>
+                    hx-swap="innerHTML">
+                    Eka Dura Indonesia <span class="accordion__icon" aria-hidden="true"></span>
                 </button>
-                <div id="eka-dura-content" class="project-content hidden"></div>
+                <div id="eka-dura-content" class="accordion__panel hidden"></div>
             </div>
 
             <!-- SUNGAI RAJA -->
-            <div class="project-item">
-                <button class="cv-toggle"
+            <div class="accordion__item card">
+                <button class="accordion__trigger" type="button"
+                    aria-expanded="false" aria-controls="sungai-raja-content" data-accordion-trigger
                     hx-get="/pages/contents/experiences/sungai-raja-content.html"
                     hx-target="#sungai-raja-content"
                     hx-trigger="click once"
-                    hx-swap="innerHTML"
-                    onclick="toggleProject(this, 'sungai-raja-content')">
-                    <span>Sungai Raja Village Office</span>
-                    <span class="arrow">▼</span>
+                    hx-swap="innerHTML">
+                    Sungai Raja Village Office <span class="accordion__icon" aria-hidden="true"></span>
                 </button>
-                <div id="sungai-raja-content" class="project-content hidden"></div>
+                <div id="sungai-raja-content" class="accordion__panel hidden"></div>
             </div>
 
         </div>
     </div>
 
 </div>
-
-<script src="/js/features/toggle-ui.js"></script>

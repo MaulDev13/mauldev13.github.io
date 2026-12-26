@@ -59,6 +59,9 @@
 
 	function getVisibleRows() {
 
+		// Re-read the DOM: shared-ui can reorder rows when a header is clicked.
+		refreshRows();
+
 		return rows.filter(row =>
 			row.style.display !== "none"
 		);
@@ -104,32 +107,10 @@
 
 	/* =====================================================
 	   SORT HEADER EVENTS
+	   Header clicks are handled by shared-ui (th.sortable,
+	   see vendor/shared-ui/shared-ui.js). Only the initial
+	   default sort below is done here.
 	   ===================================================== */
-
-	headers.forEach((header, index) => {
-
-		header.addEventListener("click", () => {
-
-			headers.forEach(th => {
-				th.classList.remove("asc", "desc");
-			});
-
-			const direction =
-				currentSort.index === index &&
-				currentSort.direction === "asc"
-					? "desc"
-					: "asc";
-
-			currentSort = {
-				index,
-				direction
-			};
-
-			header.classList.add(direction);
-
-			sortTable(index, direction);
-		});
-	});
 
 	/* =====================================================
 	   FILTER TABS
@@ -354,11 +335,6 @@
 			bindRowEvents();
 
 			applyFilter(currentFilter);
-
-			sortTable(
-				currentSort.index,
-				currentSort.direction
-			);
 		}
 	);
 

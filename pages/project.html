@@ -4,12 +4,12 @@
     <div class="card">
         <h1>Projects</h1>
         <p>
-            Explore selected work across backend systems, infrastructure, and game development,
-            built to be reliable, maintainable, and production-ready.
+            Selected work across backend systems, infrastructure, and game development.
+            I focus on building systems that are functional, maintainable, and production-ready.
         </p>
         <p>
-            Some projects started as experiments, so you'll find both polished systems and
-            ideas being tested to see how they behave in real-world scenarios.
+            Many of these projects are part of my learning process — experimenting with ideas,
+            improving skills, and understanding how systems behave in real-world scenarios.
         </p>
     </div>
 
@@ -17,109 +17,100 @@
     <div class="card">
         <h1>Featured Work</h1>
 
-        <div class="card-group">
+        <div class="accordion" data-accordion data-accordion-scroll>
 
             <!-- PORTOFOLIO -->
-            <div class="project-item">
-                <button class="cv-toggle"
+            <div class="accordion__item card">
+                <button class="accordion__trigger" type="button"
+                    aria-expanded="false" aria-controls="portofolio-content" data-accordion-trigger
                     hx-get="/pages/contents/projects/portofolio-content.html"
                     hx-target="#portofolio-content"
                     hx-trigger="click once"
-                    hx-swap="innerHTML"
-                    onclick="toggleProject(this, 'portofolio-content')">
-                    <span>Personal Portfolio System</span>
-                    <span class="arrow">▼</span>
+                    hx-swap="innerHTML">
+                    Personal Portfolio System <span class="accordion__icon" aria-hidden="true"></span>
                 </button>
-                <div id="portofolio-content" class="project-content hidden"></div>
+                <div id="portofolio-content" class="accordion__panel hidden"></div>
             </div>
 
             <!-- LEARNING WEB -->
-            <div class="project-item">
-                <button class="cv-toggle"
+            <div class="accordion__item card">
+                <button class="accordion__trigger" type="button"
+                    aria-expanded="false" aria-controls="learning-content" data-accordion-trigger
                     hx-get="/pages/contents/projects/learning-content.html"
                     hx-target="#learning-content"
                     hx-trigger="click once"
-                    hx-swap="innerHTML"
-                    onclick="toggleProject(this, 'learning-content')">
-                    <span>Web-Based Learning Platform</span>
-                    <span class="arrow">▼</span>
+                    hx-swap="innerHTML">
+                    Web-Based Learning Platform <span class="accordion__icon" aria-hidden="true"></span>
                 </button>
-                <div id="learning-content" class="project-content hidden"></div>
+                <div id="learning-content" class="accordion__panel hidden"></div>
             </div>
 
             <!-- GENERAL PARSE -->
-            <div class="project-item">
-                <button class="cv-toggle"
+            <div class="accordion__item card">
+                <button class="accordion__trigger" type="button"
+                    aria-expanded="false" aria-controls="parse-content" data-accordion-trigger
                     hx-get="/pages/contents/projects/parse-content.html"
                     hx-target="#parse-content"
                     hx-trigger="click once"
-                    hx-swap="innerHTML"
-                    onclick="toggleProject(this, 'parse-content')">
-                    <span>General Parsing System</span>
-                    <span class="arrow">▼</span>
+                    hx-swap="innerHTML">
+                    General Parsing System <span class="accordion__icon" aria-hidden="true"></span>
                 </button>
-                <div id="parse-content" class="project-content hidden"></div>
+                <div id="parse-content" class="accordion__panel hidden"></div>
             </div>
 
             <!-- CHATBOT -->
-            <div class="project-item">
-                <button class="cv-toggle"
+            <div class="accordion__item card">
+                <button class="accordion__trigger" type="button"
+                    aria-expanded="false" aria-controls="chatbot-content" data-accordion-trigger
                     hx-get="/pages/contents/projects/chatbot-content.html"
                     hx-target="#chatbot-content"
                     hx-trigger="click once"
-                    hx-swap="innerHTML"
-                    onclick="toggleProject(this, 'chatbot-content')">
-                    <span>Chatbot Development</span>
-                    <span class="arrow">▼</span>
+                    hx-swap="innerHTML">
+                    Chatbot Development <span class="accordion__icon" aria-hidden="true"></span>
                 </button>
-                <div id="chatbot-content" class="project-content hidden"></div>
+                <div id="chatbot-content" class="accordion__panel hidden"></div>
             </div>
 
             <!-- OLLAMA -->
-            <div class="project-item">
-                <button class="cv-toggle"
+            <div class="accordion__item card">
+                <button class="accordion__trigger" type="button"
+                    aria-expanded="false" aria-controls="ollama-content" data-accordion-trigger
                     hx-get="/pages/contents/projects/ollama-content.html"
                     hx-target="#ollama-content"
                     hx-trigger="click once"
-                    hx-swap="innerHTML"
-                    onclick="toggleProject(this, 'ollama-content')">
-                    <span>Local AI with Ollama</span>
-                    <span class="arrow">▼</span>
+                    hx-swap="innerHTML">
+                    Local AI with Ollama <span class="accordion__icon" aria-hidden="true"></span>
                 </button>
-                <div id="ollama-content" class="project-content hidden"></div>
+                <div id="ollama-content" class="accordion__panel hidden"></div>
             </div>
 
             <!-- DEVOPS -->
-            <div class="project-item">
-                <button class="cv-toggle"
+            <div class="accordion__item card">
+                <button class="accordion__trigger" type="button"
+                    aria-expanded="false" aria-controls="devops-content" data-accordion-trigger
                     hx-get="/pages/contents/projects/devops-content.html"
                     hx-target="#devops-content"
                     hx-trigger="click once"
-                    hx-swap="innerHTML"
-                    onclick="toggleProject(this, 'devops-content')">
-                    <span>DevOps and Infrastructure</span>
-                    <span class="arrow">▼</span>
+                    hx-swap="innerHTML">
+                    DevOps and Infrastructure <span class="accordion__icon" aria-hidden="true"></span>
                 </button>
-                <div id="devops-content" class="project-content hidden"></div>
+                <div id="devops-content" class="accordion__panel hidden"></div>
             </div>
 
             <!-- GAME DEV -->
-            <div class="project-item">
-                <button class="cv-toggle"
+            <div class="accordion__item card">
+                <button class="accordion__trigger" type="button"
+                    aria-expanded="false" aria-controls="game-content" data-accordion-trigger
                     hx-get="/pages/contents/projects/game-content.html"
                     hx-target="#game-content"
                     hx-trigger="click once"
-                    hx-swap="innerHTML"
-                    onclick="toggleProject(this, 'game-content')">
-                    <span>Game Development</span>
-                    <span class="arrow">▼</span>
+                    hx-swap="innerHTML">
+                    Game Development <span class="accordion__icon" aria-hidden="true"></span>
                 </button>
-                <div id="game-content" class="project-content hidden"></div>
+                <div id="game-content" class="accordion__panel hidden"></div>
             </div>
 
         </div>
     </div>
 
 </div>
-
-<script src="/js/features/toggle-ui.js"></script>

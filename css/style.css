@@ -1,19 +1,13 @@
-@import "./base/tokens.css";
-@import "./base/base.css";
-@import "./base/typography.css";
+/* =========================================================
+   SITE STYLES
+   Tokens, base, buttons, cards, tags, navbar, table, avatar,
+   link and accordion come from shared-ui:
+   vendor/shared-ui/shared-ui.min.css (loaded before this file).
+   Only site-specific styles are imported here.
+   ========================================================= */
 
-@import "./base/utilities.css";
-
-@import "./components/navbar.css";
 @import "./components/footer.css";
-@import "./components/button.css";
-@import "./components/link.css";
-@import "./components/tags.css";
-@import "./components/card.css";
 @import "./components/project.css";
-@import "./components/table.css";
-
-@import "./components/avatar.css";
 
 @import "./pages/cv.css";
 @import "./pages/cv-ats.css";

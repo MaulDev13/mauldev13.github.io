@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme-key="theme">
 <head>
     <meta charset="UTF-8">
     <title>Maul Dev</title>
@@ -22,10 +22,13 @@
         })();
     </script>
 
+    <!-- shared-ui (vendored, see vendor/shared-ui/VERSION.txt), then site-specific styles -->
+    <link rel="stylesheet" href="vendor/shared-ui/shared-ui.min.css">
     <link rel="stylesheet" href="css/style.css">
 
     <!-- HTMX -->
     <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+    <script src="vendor/shared-ui/shared-ui.js" defer></script>
 </head>
 
 <body>
@@ -64,7 +67,6 @@
 
     <!-- SCRIPTS -->
     <script src="js/core/config.js"></script>
-    <script src="js/core/theme.js"></script>
     <script src="js/core/print.js"></script>
     <script src="js/core/router.js"></script>
     <script src="js/core/loading.js"></script>

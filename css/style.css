@@ -1,12 +1,11 @@
 /* =========================================================
    SITE STYLES
    Tokens, base, buttons, cards, tags, navbar, table, avatar,
-   link and accordion come from shared-ui:
+   link, accordion and footer come from shared-ui:
    vendor/shared-ui/shared-ui.min.css (loaded before this file).
    Only site-specific styles are imported here.
    ========================================================= */
 
-@import "./components/footer.css";
 @import "./components/project.css";
 @import "./components/palette.css";
 @import "./components/navbar-mobile.css";

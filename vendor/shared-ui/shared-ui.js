@@ -75,7 +75,9 @@
 		var panel = document.getElementById(trigger.getAttribute("aria-controls"));
 		var item = trigger.closest(".accordion__item");
 		trigger.setAttribute("aria-expanded", open ? "true" : "false");
-		if (panel) panel.classList.toggle("hidden", !open);
+		// Panels with a .accordion__body child animate through CSS (.is-open); others use .hidden
+		var animated = panel && panel.firstElementChild && panel.firstElementChild.classList.contains("accordion__body");
+		if (panel && !animated) panel.classList.toggle("hidden", !open);
 		if (item) item.classList.toggle("is-open", open);
 	}
 

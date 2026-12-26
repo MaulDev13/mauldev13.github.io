@@ -1,0 +1,12 @@
+/* =========================================================
+   NAVBAR DROPDOWNS ON NARROW SCREENS
+   Site-specific. On a phone the navbar wraps onto several rows, so a menu
+   centered under its own toggle can run off the screen edge. Below 600px
+   the dropdown stops being the positioning anchor, and its menu centers
+   under the whole navbar instead (shared-ui's .navbar is position: sticky).
+   ========================================================= */
+@media (max-width: 600px) {
+	.nav-dropdown {
+		position: static;
+	}
+}

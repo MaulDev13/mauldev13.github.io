@@ -9,6 +9,7 @@
 @import "./components/footer.css";
 @import "./components/project.css";
 @import "./components/palette.css";
+@import "./components/navbar-mobile.css";
 
 @import "./pages/cv.css";
 @import "./pages/cv-ats.css";

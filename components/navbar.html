@@ -86,13 +86,24 @@
             Contact
         </button>
 
-        <div class="palette-picker" role="group" aria-label="Color palette">
-            <button class="palette-swatch" type="button" data-palette-set="teal"
-                aria-label="Default palette (teal)" title="Default (teal)"></button>
-            <button class="palette-swatch" type="button" data-palette-set="ocean"
-                aria-label="Ocean palette (blue)" title="Ocean (blue)"></button>
-            <button class="palette-swatch" type="button" data-palette-set="rose"
-                aria-label="Rose palette (red)" title="Rose (red)"></button>
+        <div class="nav-dropdown">
+            <button class="nav-btn nav-dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false">
+                <span class="palette-dot" aria-hidden="true"></span>Palette <span class="nav-caret" aria-hidden="true">▾</span>
+            </button>
+
+            <div class="nav-dropdown-menu" role="group" aria-label="Color palette">
+                <button class="nav-btn nav-dropdown-item palette-item" type="button" data-palette-set="teal">
+                    <span class="palette-dot palette-dot--teal" aria-hidden="true"></span>Default
+                </button>
+
+                <button class="nav-btn nav-dropdown-item palette-item" type="button" data-palette-set="ocean">
+                    <span class="palette-dot palette-dot--ocean" aria-hidden="true"></span>Ocean
+                </button>
+
+                <button class="nav-btn nav-dropdown-item palette-item" type="button" data-palette-set="rose">
+                    <span class="palette-dot palette-dot--rose" aria-hidden="true"></span>Rose
+                </button>
+            </div>
         </div>
 
         <button id="theme-toggle" class="nav-btn theme-toggle" type="button" data-theme-toggle

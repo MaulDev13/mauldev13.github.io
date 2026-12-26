@@ -2,7 +2,7 @@
 //
 // Remembers the color palette chosen in the navbar.
 // shared-ui applies it (click on [data-palette-set] sets <html data-palette>)
-// but does not save it, so this file saves it and re-syncs the swatches
+// but does not save it, so this file saves it and re-syncs the menu items
 // after HTMX swaps the navbar in. The early apply (no flash on load) is the
 // inline script in index.html's <head>.
 
@@ -26,7 +26,7 @@
         if (VALID.includes(name)) save(name);
     });
 
-    // The navbar is injected by HTMX, so mark the active swatch after each swap.
+    // The navbar is injected by HTMX, so mark the active item after each swap.
     // setPalette(current) only refreshes aria-pressed; it does not change the palette.
     document.body.addEventListener("htmx:afterSwap", function () {
         if (!window.SharedUI || !window.SharedUI.setPalette) return;

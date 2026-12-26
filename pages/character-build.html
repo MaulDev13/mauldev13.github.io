@@ -18,44 +18,32 @@
 
         <h2>🧭 Character Build</h2>
 
-        <div class="card-group">
+        <div class="accordion" data-accordion data-accordion-scroll>
 
             <!-- TABLE -->
-            <div class="card card--sm project-item">
-
-                <button
-                    class="button button--primary"
+            <div class="accordion__item card">
+                <button class="accordion__trigger" type="button"
+                    aria-expanded="false" aria-controls="table-content" data-accordion-trigger
                     hx-get="/pages/contents/character-build/table.html"
                     hx-target="#table-content"
                     hx-trigger="click once"
-                    hx-swap="innerHTML"
-                    onclick="toggleProject(this, 'table-content')"
-                >
-                    <span>📜 Build Database</span>
-                    <span class="arrow">▼</span>
+                    hx-swap="innerHTML">
+                    📜 Build Database <span class="accordion__icon" aria-hidden="true"></span>
                 </button>
-
-                <div id="table-content" class="project-content hidden"></div>
-
+                <div id="table-content" class="accordion__panel hidden"></div>
             </div>
 
-             <!-- MAP -->
-            <div class="card card--sm project-item">
-
-                <button
-                    class="button button--primary"
+            <!-- MAP -->
+            <div class="accordion__item card">
+                <button class="accordion__trigger" type="button"
+                    aria-expanded="false" aria-controls="map-content" data-accordion-trigger
                     hx-get="/pages/contents/character-build/map.html"
                     hx-target="#map-content"
                     hx-trigger="click once"
-                    hx-swap="innerHTML"
-                    onclick="toggleProject(this, 'map-content')"
-                >
-                    <span>🗺 Skill Map</span>
-                    <span class="arrow">▼</span>
+                    hx-swap="innerHTML">
+                    🗺 Skill Map <span class="accordion__icon" aria-hidden="true"></span>
                 </button>
-
-                <div id="map-content" class="project-content hidden"></div>
-
+                <div id="map-content" class="accordion__panel hidden"></div>
             </div>
 
         </div>
@@ -63,5 +51,3 @@
     </div>
 
 </div>
-
-<script src="/js/features/toggle-ui.js"></script>

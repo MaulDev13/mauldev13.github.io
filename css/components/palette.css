@@ -1,0 +1,51 @@
+/* =========================================================
+   PALETTE PICKER (navbar)
+   Site-specific. The palettes themselves (default/ocean/rose)
+   come from shared-ui via <html data-palette>.
+   Each swatch shows its own accent color, whatever palette is active.
+   The first background is a fallback for browsers without light-dark().
+   ========================================================= */
+.palette-picker {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-xs);
+}
+
+.palette-swatch {
+	width: 1.5rem;
+	height: 1.5rem;
+	padding: 0;
+	border: 2px solid var(--surface);
+	border-radius: var(--radius-full);
+	cursor: pointer;
+	box-shadow: 0 0 0 1px var(--border);
+	transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.palette-swatch[data-palette-set="teal"] {
+	background: #14b8a6;
+	background: light-dark(#14b8a6, #2dd4bf);
+}
+
+.palette-swatch[data-palette-set="ocean"] {
+	background: #2563eb;
+	background: light-dark(#2563eb, #60a5fa);
+}
+
+.palette-swatch[data-palette-set="rose"] {
+	background: #e11d48;
+	background: light-dark(#e11d48, #fb7185);
+}
+
+.palette-swatch:hover {
+	transform: scale(1.12);
+}
+
+.palette-swatch[aria-pressed="true"] {
+	box-shadow: 0 0 0 2px var(--text-title);
+}
+
+.palette-swatch:focus-visible {
+	outline: 2px solid var(--text-title);
+	outline-offset: 3px;
+}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme-key="theme">
 <head>
     <meta charset="UTF-8">
     <title>Maul Dev</title>
@@ -10,7 +10,7 @@
 
     <meta name="api-base" content="https://simple-go-production.up.railway.app">
 
-    <!-- Apply saved theme before paint to avoid a flash of the wrong theme -->
+    <!-- Apply saved theme and palette before paint to avoid a flash of the wrong colors -->
     <script>
         (function () {
             try {
@@ -18,14 +18,21 @@
                 if (t === "dark" || t === "light") {
                     document.documentElement.setAttribute("data-theme", t);
                 }
+                var p = localStorage.getItem("palette");
+                if (p === "ocean" || p === "rose") {
+                    document.documentElement.setAttribute("data-palette", p);
+                }
             } catch (e) { /* ignore */ }
         })();
     </script>
 
+    <!-- shared-ui (vendored, see vendor/shared-ui/VERSION.txt), then site-specific styles -->
+    <link rel="stylesheet" href="vendor/shared-ui/shared-ui.min.css">
     <link rel="stylesheet" href="css/style.css">
 
     <!-- HTMX -->
     <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+    <script src="vendor/shared-ui/shared-ui.js" defer></script>
 </head>
 
 <body>
@@ -64,7 +71,7 @@
 
     <!-- SCRIPTS -->
     <script src="js/core/config.js"></script>
-    <script src="js/core/theme.js"></script>
+    <script src="js/core/palette.js"></script>
     <script src="js/core/print.js"></script>
     <script src="js/core/router.js"></script>
     <script src="js/core/loading.js"></script>

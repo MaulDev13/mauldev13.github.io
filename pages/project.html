@@ -64,6 +64,21 @@
                 </div>
             </div>
 
+            <!-- SHARED-UI -->
+            <div class="accordion__item card">
+                <button class="accordion__trigger" type="button"
+                    aria-expanded="false" aria-controls="shared-ui-content" data-accordion-trigger
+                    hx-get="/pages/contents/projects/shared-ui-content.html"
+                    hx-target="#shared-ui-content-body"
+                    hx-trigger="click once"
+                    hx-swap="innerHTML">
+                    Shared UI Kit <span class="accordion__icon" aria-hidden="true"></span>
+                </button>
+                <div id="shared-ui-content" class="accordion__panel">
+                    <div id="shared-ui-content-body" class="accordion__body"></div>
+                </div>
+            </div>
+
             <!-- CHATBOT -->
             <div class="accordion__item card">
                 <button class="accordion__trigger" type="button"

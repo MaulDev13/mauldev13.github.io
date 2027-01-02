@@ -59,17 +59,14 @@
 	document.addEventListener("htmx:afterSwap", sync);
 
 	// Follow OS changes only while the user has no saved choice
-	function onSystemChange() {
+	mq.addEventListener("change", function () {
 		if (!stored()) sync();
-	}
-	if (mq.addEventListener) mq.addEventListener("change", onSystemChange);
-	else if (mq.addListener) mq.addListener(onSystemChange);
+	});
 
 	/* ---------------------------------------------------------
 	   Accordion
 	   <div data-accordion> ... [data-accordion-trigger aria-controls="id"] ... #id.accordion__panel
 	   One open at a time unless the container has data-accordion-multiple.
-	   data-accordion-scroll on the container scrolls the opened item into view.
 	   --------------------------------------------------------- */
 	function setOpen(trigger, open) {
 		var panel = document.getElementById(trigger.getAttribute("aria-controls"));
@@ -94,13 +91,6 @@
 			}
 		}
 		setOpen(trigger, willOpen);
-
-		if (willOpen && group && group.hasAttribute("data-accordion-scroll")) {
-			var target = document.getElementById(trigger.getAttribute("aria-controls"));
-			if (target) setTimeout(function () {
-				target.scrollIntoView({ behavior: "smooth", block: "start" });
-			}, 50);
-		}
 	});
 
 	/* ---------------------------------------------------------
@@ -238,7 +228,7 @@
 			return;
 		}
 		// The dialog has no padding, so a click whose target is the dialog itself hit the backdrop
-		if (e.target.matches && e.target.matches("dialog.modal")) closeModal(e.target);
+		if (e.target.matches("dialog.modal")) closeModal(e.target);
 	});
 
 	/* ---------------------------------------------------------
@@ -266,7 +256,7 @@
 	});
 
 	document.addEventListener("keydown", function (e) {
-		var tab = e.target.closest ? e.target.closest('[data-tabs] [role="tab"]') : null;
+		var tab = e.target.closest('[data-tabs] [role="tab"]');
 		if (!tab) return;
 		var tabs = Array.prototype.slice.call(tab.closest('[role="tablist"]').querySelectorAll('[role="tab"]'));
 		var i = tabs.indexOf(tab), n = tabs.length, next = -1;
@@ -286,11 +276,10 @@
 	   The message is inserted as text, never as HTML.
 	   --------------------------------------------------------- */
 	var toastRegion = null;
-	var canPopover = typeof HTMLElement !== "undefined" && typeof HTMLElement.prototype.showPopover === "function";
+	var canPopover = typeof HTMLElement.prototype.showPopover === "function";
 
 	function ensureToastRegion() {
-		if (toastRegion && document.body && document.body.contains(toastRegion)) return toastRegion;
-		if (!document.body) return null;
+		if (toastRegion && document.body.contains(toastRegion)) return toastRegion;
 		toastRegion = document.createElement("div");
 		toastRegion.className = "toast-region";
 		toastRegion.setAttribute("role", "region");
@@ -325,8 +314,8 @@
 
 	function toast(message, opts) {
 		opts = opts || {};
+		if (!message) return null;
 		var region = ensureToastRegion();
-		if (!region || !message) return null;
 		var type = opts.type || "info";
 		var duration = typeof opts.duration === "number" ? opts.duration : 4000;
 

@@ -25,14 +25,14 @@ There is no test suite or linter. It is a static site: serve it over http (`file
 
 ## UI: shared-ui
 
-This site uses shared-ui (vendored in `vendor/shared-ui/`, source: github.com/MaulDev13/shared-ui). The commit it was copied from is in `vendor/shared-ui/VERSION.txt`.
+This site uses shared-ui (vendored in `vendor/shared-ui/`, source: github.com/MaulDev13/shared-ui). Update it with `npx github:MaulDev13/shared-ui#main` (it also refreshes the managed block at the end of this file).
 
-- Never edit `vendor/shared-ui/`. Update it by copying `dist/shared-ui.min.css` and `dist/shared-ui.js` over the old files, and update the commit in `VERSION.txt`.
+- Never edit `vendor/shared-ui/`.
 - Palette is set on `<html data-palette="...">` (none = teal, `"ocean"`, `"rose"`). Keep the default teal so this site matches sibling sites.
 - Colors, spacing, radius, fonts and shadows come only from shared-ui tokens (`var(--primary)`, `var(--surface)`, `var(--space-md)`, ...). No hex/rgb/hsl colors and no redefined tokens in site CSS. Text on the accent color uses `var(--on-primary)`. Text on a gray `--text-meta` badge uses `var(--text-invert)`.
 - Use shared-ui classes (`.button`, `.card`, `.tag`, `.table`, `.accordion`, `.modal`, `.tabs`, `.toast`, ...) before writing CSS.
 - Site-only CSS goes in `css/components/` or `css/pages/` and is imported by `css/style.css`, which loads after the kit.
-- Need a new component or palette? Add it to shared-ui, rebuild, re-copy `dist/`. Do not fork it in this site.
+- Need a new component or palette? Add it to shared-ui, then re-run the `npx` update above. Do not fork it in this site.
 - Class reference and examples: github.com/MaulDev13/shared-ui (`README.md` and `index.html`).
 
 ### Known exceptions to "no color literals"
@@ -56,3 +56,17 @@ This site uses shared-ui (vendored in `vendor/shared-ui/`, source: github.com/Ma
 - Edit anything in `vendor/shared-ui/`.
 - Add a framework, a bundler, or npm dependencies.
 - Commit or push unless asked.
+
+<!-- shared-ui:start -->
+## UI: shared-ui
+
+This site uses shared-ui, copied into `vendor/shared-ui/` (source: github.com/MaulDev13/shared-ui).
+
+- **Palette:** teal (no `data-palette` attribute). Set it only on the `<html>` tag and keep it the same as the sibling sites.
+- **Never edit `vendor/shared-ui/`.** To update, run `npx github:MaulDev13/shared-ui#main` in this project. It overwrites that folder and this block.
+- **Use shared-ui classes first** (`.button`, `.card`, `.tag`, `.table`, `.modal`, `.tabs`, `.field`, `.check`, `.toggle`, ...). Examples: README.md and index.html in the shared-ui repo.
+- **Colors, spacing, radius, fonts and shadows come only from tokens:** `var(--primary)`, `var(--surface)`, `var(--text-body)`, `var(--border)`, `var(--space-md)`, `var(--radius-md)`. Text on the accent color uses `var(--on-primary)`.
+- **No hex, `rgb()` or `hsl()` colors and no redefined tokens** in site CSS. Dark mode then works with no extra CSS.
+- **Site-only CSS** goes in its own file, loaded after the kit.
+- **Missing a component or palette?** Add it to shared-ui, then update here. Do not fork it into this site.
+<!-- shared-ui:end -->

@@ -1,8 +1,0 @@
-﻿shared-ui (vendored copy)
-Source:  https://github.com/MaulDev13/shared-ui
-Commit:  dfa3a1af6fb169d9f95a44bc224d93dfa543fa5b
-Version: 0.1.0 (no git tags; main is the only version)
-Files:   dist/shared-ui.min.css, dist/shared-ui.js, LICENSE (MIT)
-
-Do not edit these files here. To update: pull the latest shared-ui, copy its
-dist/ files over these, and update the commit above.
